@@ -41,10 +41,10 @@ export const industries: Industry[] = [
     name: "Fintech & Trading",
     biome: "Gold Reserves",
     blurb:
-      "Algorithmic trading engines and payment systems built with hard risk rules and encrypted-by-default handling.",
+      "AI agents for supplier payment-term negotiation, plus algorithmic trading engines built with hard risk rules and encrypted-by-default handling.",
     accent: "gold",
     icon: "landmark",
-    projectSlugs: ["pnlsaver"],
+    projectSlugs: ["calculum", "pnlsaver"],
   },
   {
     id: "proptech",
@@ -71,10 +71,10 @@ export const industries: Industry[] = [
     name: "Construction & Heavy Equipment",
     biome: "Quarry Works",
     blurb:
-      "Quote-to-cash for crane and lifting operations — fleet assets, permits, job scheduling and field crews across web and mobile.",
+      "Quote-to-cash for crane and lifting operations across web and mobile, and an enterprise AI knowledge platform for solar construction.",
     accent: "gold",
     icon: "hard-hat",
-    projectSlugs: ["crane-guys-platform"],
+    projectSlugs: ["powerray", "crane-guys-platform"],
   },
   {
     id: "ecommerce",
@@ -97,13 +97,23 @@ export const industries: Industry[] = [
     projectSlugs: ["inspec-pro"],
   },
   {
+    id: "social",
+    name: "Social & Community",
+    biome: "Village Green",
+    blurb:
+      "A social discovery app prototype for dog owners — profiles, nearby walks, interest filters, invites and chat screens.",
+    accent: "gold",
+    icon: "paw-print",
+    projectSlugs: ["paws-for-all"],
+  },
+  {
     id: "devtools",
     name: "Developer Tools & OSS",
     biome: "Crafting Table",
     blurb:
-      "Published open-source tooling that ships to npm with full CI/CD and real users.",
+      "Open-source work you can read and run: a Python LangGraph agent with a measured evaluation, and a CLI published to npm.",
     accent: "grass",
     icon: "terminal",
-    projectSlugs: ["git-ai-commit"],
+    projectSlugs: ["langgraph-policy-agent", "git-ai-commit"],
   },
 ];

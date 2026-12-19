@@ -22,8 +22,9 @@ export const metadata: Metadata = {
   },
   description: profile.subhead,
   keywords: [
-    "full-stack engineer", "NestJS", "Next.js", "React Native", "TypeScript",
-    "AI engineer", "software architect", profile.name,
+    "AI engineer", "LLM engineer", "LangChain developer", "LangGraph", "RAG", "AI agents",
+    "OpenAI", "pgvector", "Pinecone", "senior software engineer", "full-stack engineer",
+    "NestJS", "Next.js", "React Native", "TypeScript", profile.name,
   ],
   authors: [{ name: profile.name }],
   openGraph: {

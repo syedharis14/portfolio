@@ -6,7 +6,7 @@ import { WorkExplorer } from "@/components/work/WorkExplorer";
 
 export const metadata: Metadata = {
   title: "Work",
-  description: "Production systems shipped across healthcare, automotive, fintech, fitness, AI and more.",
+  description: "AI agents, RAG pipelines and LangChain/LangGraph work, plus full-stack systems across healthcare, automotive, fintech and more.",
 };
 
 export default function WorkPage() {

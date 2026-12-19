@@ -38,8 +38,10 @@ export default function AboutPage() {
             <Reveal delay={0.1}>
               <div className="mt-6 space-y-4 text-[15px] leading-relaxed text-ink-dim">
                 <p>
-                  I&apos;m {profile.name} — a Toptal-vetted Principal Software Engineer (part of
-                  the network&apos;s top 3% of global talent). My happy place is the whole stack: a
+                  I&apos;m {profile.name} — a Toptal-vetted Senior Software Engineer (part of
+                  the network&apos;s top 3% of global talent). I build AI
+                  features end to end: LangChain and LangGraph agents, RAG over real documents, and the
+                  guardrails that make model output trustworthy. Around that sits the whole stack: a
                   clean, domain-driven backend; a fast, considered frontend; a mobile app that feels
                   native; and the integrations, queues and pipelines that hold it all together in
                   production.

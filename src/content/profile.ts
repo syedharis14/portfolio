@@ -9,14 +9,14 @@ export const profile: Profile = {
   shortName: "Haris",
   initials: "SH",
   roles: [
-    "Principal Software Engineer",
+    "Senior Software Engineer",
+    "AI Engineer",
     "Full-Stack Engineer",
     "Systems Architect",
-    "AI Application Builder",
   ],
-  headline: "I architect and ship production systems that real businesses run on.",
+  headline: "I build AI agents, RAG pipelines and the production systems around them.",
   subhead:
-    "Principal software engineer working across healthcare, automotive, fintech, and AI — from clean-architecture backends to polished web & mobile apps.",
+    "Senior software engineer building LLM products — LangChain and LangGraph agents, RAG pipelines and guardrails — on top of solid TypeScript backends, web and mobile apps.",
   location: "Lahore, Pakistan · Remote",
   email: "sharisdev08@gmail.com",
   availability: "Available for contract & full-time work",
@@ -32,6 +32,11 @@ export const profile: Profile = {
   ],
   values: [
     {
+      title: "AI with guardrails",
+      body: "LLM features that are reliable, not gimmicks — LangGraph agents, RAG pipelines, two-pass reasoning, structured output and business-rule guardrails on top of GPT-4o and Gemini.",
+      icon: "brain",
+    },
+    {
       title: "Ship to production",
       body: "I don't build demos. My work runs live — at car dealerships, in clinics, in app stores — under real load with real money and real users.",
       icon: "rocket",
@@ -42,17 +47,16 @@ export const profile: Profile = {
       icon: "layers",
     },
     {
-      title: "AI with guardrails",
-      body: "LLM features that are reliable, not gimmicks — RAG pipelines, two-pass reasoning, structured output and business-rule guardrails on top of GPT-4o and Gemini.",
-      icon: "brain",
-    },
-    {
       title: "End-to-end ownership",
       body: "Backend, web, mobile, infra and integrations. I take a product from data model to deploy pipeline and own the seams in between.",
       icon: "infinity",
     },
   ],
   skills: [
+    {
+      label: "AI / ML",
+      items: ["LangChain", "LangGraph", "AI Agents", "RAG", "LLM Evaluation", "OpenAI GPT-4o", "Claude API", "Google Gemini", "Google Document AI", "pgvector", "Pinecone", "Embeddings"],
+    },
     {
       label: "Languages",
       items: ["TypeScript", "JavaScript", "Python", "PHP", "SQL", "GraphQL"],
@@ -68,10 +72,6 @@ export const profile: Profile = {
     {
       label: "Mobile",
       items: ["React Native", "Expo", "EAS", "NativeWind"],
-    },
-    {
-      label: "AI / ML",
-      items: ["OpenAI GPT-4o", "Claude API", "Google Gemini", "Google Document AI", "LangChain", "LangGraph", "RAG", "pgvector", "Pinecone", "Embeddings"],
     },
     {
       label: "Testing",

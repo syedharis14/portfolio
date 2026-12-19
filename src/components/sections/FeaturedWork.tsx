@@ -11,8 +11,8 @@ export function FeaturedWork() {
         <div className="flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-end">
           <SectionHeading
             kicker="Selected Work"
-            title={<>Systems that are <span className="text-gradient">live right now</span></>}
-            lede="A sample of products running in production — at dealerships, in clinics, in app stores."
+            title={<>AI systems and the <span className="text-gradient">products around them</span></>}
+            lede="LLM agents, RAG pipelines and the full-stack platforms I have built for real businesses."
           />
           <Reveal delay={0.1}>
             <Button href="/work" variant="block" icon="arrow-right">

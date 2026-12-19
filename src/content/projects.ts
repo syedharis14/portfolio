@@ -8,11 +8,299 @@ import type { Project } from "./types";
  */
 export const projects: Project[] = [
   {
+    slug: "crossroads",
+    name: "Crossroads",
+    industry: "PropTech · Real Estate",
+    industryId: "proptech",
+    role: "AI Engineer",
+    period: "2025",
+    status: "Active development",
+    accent: "amethyst",
+    featured: true,
+    links: [
+      { label: "Live site", url: "https://crossroadai.io/", kind: "live" },
+      { label: "Demo", url: "https://crossroad-taupe.vercel.app/", kind: "live" },
+    ],
+    tagline: "AI property-appraisal assistant — RAG + vision producing compliant valuation narratives.",
+    summary:
+      "An AI assistant that reads property PDFs, extracts facts via vision, and assesses UAD quality and condition to produce USPAP-compliant narrative reports — pairing a RAG pipeline with deterministic business-rule guardrails.",
+    overview:
+      "Crossroads is an AI assistant for property appraisal. It ingests property PDFs, extracts facts with vision, and produces USPAP-compliant valuation narratives. I built the reasoning pipeline. The core challenge is correctness: appraisal has hard rules, and a fluent-but-wrong rating is worse than no answer — so the system layers deterministic guardrails on top of probabilistic LLM output rather than trusting the model to follow the rules on its own.",
+    stack: [
+      "RAG", "OpenAI GPT-4o", "pgvector", "Google Gemini (vision)", "text-embedding-3-large",
+      "Next.js 14", "TypeScript", "React 18", "Supabase", "PostgreSQL", "Zod",
+      "Tailwind CSS", "react-markdown", "Playwright", "Vitest", "Vercel",
+    ],
+    metrics: [
+      { value: "2-pass", label: "reasoning pipeline" },
+      { value: "12", label: "priority-ranked knowledge docs" },
+      { value: "Q/C", label: "guardrail engine" },
+    ],
+    problem:
+      "Appraisal narratives must follow strict UAD/USPAP rules. A raw LLM will happily rate a production-builder home Q1 or call a 20-year-old property C1 — both wrong. The system needed correctness guarantees, not just fluent prose.",
+    solution: [
+      "Built a two-pass pipeline: Pass A extracts facts, Pass B reasons and validates against a ranked knowledge base.",
+      "Used Gemini vision to extract structured JSON from PDFs and cross-validate gross living area against MLS text.",
+      "Implemented a guardrail layer that overrides the model post-generation when business rules are violated.",
+      "Added a correction feedback loop so user fixes feed future runs.",
+    ],
+    results: [
+      "A reasoning pipeline that produces compliant narratives while refusing to violate UAD/USPAP rules.",
+      "A regression suite that locks in correct behaviour on known edge cases as prompts evolve.",
+    ],
+    keyFeatures: [
+      "Vision-driven PDF fact extraction with metadata pinned to embedding chunks.",
+      "Deterministic guardrails layered on probabilistic LLM output.",
+      "Banned-word normalization for USPAP compliance (e.g. 'master bedroom' → 'primary bedroom').",
+      "Playwright E2E + Vitest unit coverage of the reasoning pipeline.",
+    ],
+    technicalDetails: [
+      "RAG retrieval over Supabase pgvector with priority tiers (ExtractedFacts > User Text > KB Rules > Model Prior).",
+      "Guardrails block Q1 for production builders without luxury signals, force C1/C2 for new construction, and downgrade C1 when effective age or property age contradicts it.",
+      "Versioned output contracts validated with Zod; a regression test suite scripts edge cases.",
+      "OpenAI text-embedding-3-large (3072-dim) with retry logic for quota/transient errors.",
+    ],
+    lessons: [
+      "LLMs are great at drafting and terrible at rules — wrapping generation in a deterministic guardrail layer was what made the output trustworthy.",
+      "A fixed conflict-priority order (ExtractedFacts > User Text > KB Rules > Model Prior) resolved contradictions predictably instead of letting the model 'decide'.",
+      "Cross-validating vision-extracted numbers against the source text caught hallucinated figures before they ever reached a report.",
+    ],
+  },
+  {
+    slug: "fittish",
+    name: "Fittish",
+    industry: "Health & Fitness",
+    industryId: "fitness",
+    role: "Full-Stack & Mobile Engineer",
+    period: "2024 — 2025",
+    status: "Active development",
+    accent: "grass",
+    featured: true,
+    client: "Fittish",
+    links: [
+      { label: "App Store", url: "https://apps.apple.com/pk/app/fittish-ai/id6745184307", kind: "appstore" },
+    ],
+    tagline: "AI fitness & nutrition app — a LangChain/LangGraph agent graph builds each personalized plan.",
+    summary:
+      "A fitness SaaS pairing a clean-architecture NestJS backend with an Expo React Native app — AI generates personalized workout and meal plans, HealthKit/Health Connect sync real data, and Stripe + RevenueCat handle subscriptions.",
+    overview:
+      "Fittish is a consumer fitness product: a clean-architecture NestJS backend feeding an Expo React Native app on iOS and Android. I built across both. The hard part isn't the UI — it's generating genuinely personalized plans from a structured assessment, syncing against the user's real device health data, and monetizing reliably. The backend owns AI plan generation and the job queue; the app owns a polished, offline-tolerant experience.",
+    stack: [
+      "LangChain", "LangGraph", "OpenAI GPT-4o", "TypeScript", "NestJS 11", "Prisma ORM", "PostgreSQL",
+      "Redis", "BullMQ", "Tavily", "Apple HealthKit", "Google Health Connect", "Stripe",
+      "RevenueCat", "Edamam", "ExerciseDB", "Google & Apple Sign-In", "Mailgun", "React 19", "React Native 0.79",
+      "Expo 53", "Expo Router", "EAS", "NativeWind", "TanStack Query", "Zustand", "AWS S3",
+      "AWS ECS", "Docker", "GitHub Actions",
+    ],
+    metrics: [
+      { value: "AI", label: "plan generation" },
+      { value: "iOS + Android", label: "via Expo EAS" },
+      { value: "20+", label: "backend domain entities" },
+      { value: "177+", label: "mobile components" },
+    ],
+    problem:
+      "Generic fitness apps hand users static plans. Fittish needed to generate genuinely personalized training and nutrition from a structured assessment, sync against the user's real device health data, and monetise through subscriptions — all on iOS and Android from one codebase.",
+    solution: [
+      "Built the backend on clean architecture (core / application / infrastructure) with dedicated modules for exercise, meal, workout, assessment, recommendation engine, subscription and notifications.",
+      "Implemented AI plan generation with OpenAI and a LangChain/LangGraph agent graph for multi-step recommendations.",
+      "Developed the Expo app with file-based routing grouped by flow: assessment, plan, meal, profile, health.",
+      "Integrated Apple HealthKit and Google Health Connect for real-time health metrics.",
+    ],
+    results: [
+      "Production EAS builds with OTA updates shipping across iOS and Android.",
+      "E2E-tested backend with Dockerized multi-stage deploys.",
+    ],
+    keyFeatures: [
+      "AI workout + meal plan generation from a multi-type assessment questionnaire.",
+      "Nutrition tracking with macros, micronutrients and recipe-from-URL extraction, backed by Edamam nutrition data and ExerciseDB.",
+      "Real-time HealthKit / Health Connect sync (steps, weight, calories, heart rate).",
+      "Streaks, goal dashboards and a categorized push-notification center.",
+    ],
+    technicalDetails: [
+      "BullMQ + Redis job queue powers scheduled, retry-safe push notifications.",
+      "Subscriptions via dual Stripe + RevenueCat integration with webhook-driven lifecycle.",
+      "Plan versioning state machine (DRAFT / ACTIVE / SAVED / COMPLETED) with recurrence patterns.",
+      "Zustand for lightweight client state, TanStack Query for server-state caching, NativeWind for styling.",
+      "EAS build pipeline with development / preview / production channels and OTA updates.",
+    ],
+    lessons: [
+      "An LLM agent graph (LangGraph) produced better, more controllable multi-step plans than a single mega-prompt — each step could be validated independently.",
+      "Running notifications through a BullMQ queue with retries made delivery dependable; fire-and-forget would have dropped messages silently.",
+      "Dual Stripe + RevenueCat integration added redundancy but also complexity — reconciling subscription state across both via webhooks was where most edge cases lived.",
+    ],
+  },
+  {
+    slug: "langgraph-policy-agent",
+    name: "LangGraph Policy Agent",
+    industry: "Open Source · Python AI Agent",
+    industryId: "devtools",
+    role: "Creator",
+    period: "2026",
+    status: "Published",
+    accent: "diamond",
+    featured: true,
+    links: [
+      { label: "GitHub", url: "https://github.com/syedharis14/langgraph-policy-agent", kind: "github" },
+    ],
+    tagline: "Open-source Python RAG agent that answers with verified quotes, or refuses.",
+    summary:
+      "A LangGraph agent that answers questions about company policies. Every quote and figure is checked against the source in plain Python before the answer is shown, and the agent refuses when the documents don't hold the answer.",
+    overview:
+      "Policy questions are an awkward case for RAG: old and new versions look almost the same, a wrong figure sounds as confident as a right one, and some questions have no answer in the documents. This project handles each of those on purpose. The policies are fictional, so the code, documents, tests and evaluation set are all public.",
+    stack: [
+      "Python", "LangGraph", "LangChain", "RAG", "Pydantic", "FastEmbed", "BM25", "NumPy",
+      "pytest", "Ruff", "uv", "GitHub Actions",
+    ],
+    metrics: [
+      { value: "32/34", label: "right section ranked first" },
+      { value: "34/34", label: "right section in top 5" },
+      { value: "21", label: "automated tests" },
+      { value: "37", label: "policy sections in the test set" },
+    ],
+    problem:
+      "A RAG demo is easy to build and hard to trust. The agent needed to prefer current policies over replaced ones, show where each answer came from, and say so when it doesn't know.",
+    solution: [
+      "Built a LangGraph state graph with plan, retrieve, grade, draft and verify steps, and a refusal path.",
+      "Limited it to two searches and two drafts, so it ends in a checked answer or a refusal.",
+      "Put the final check in plain code: quotes must appear in the cited section, and figures must appear in the source or the question.",
+      "Filtered replaced policies by metadata instead of asking the model to spot the newer version.",
+    ],
+    results: [
+      "Vector search with the old-policy filter ranked the right section first for 32 of 34 test questions, on a small set of 37 policy sections.",
+      "Hiding replaced policies moved 6 more questions to first place.",
+    ],
+    keyFeatures: [
+      "Answers come with word-for-word quotes and section references.",
+      "A trace mode that prints each step the agent takes.",
+      "Local embeddings, so retrieval can be evaluated without an API key.",
+    ],
+    technicalDetails: [
+      "Structured output with Pydantic schemas for planning, grading and drafting.",
+      "A rejected draft is retried once with the exact reason it failed.",
+      "Tests use a scripted model, so both retry loops and the refusal path run in CI without a key.",
+    ],
+    lessons: [
+      "Measure before trusting a default. I started with hybrid search, but it ranked 23 of 34 first against 32 for plain vector search, so I switched.",
+    ],
+  },
+  {
+    slug: "calculum",
+    name: "Calculum AI",
+    industry: "Fintech · Procurement AI",
+    industryId: "fintech",
+    role: "Senior Software Engineer",
+    period: "2026 — Present",
+    status: "Active development",
+    accent: "amethyst",
+    featured: true,
+    client: "Calculum",
+    links: [{ label: "Website", url: "https://www.calculum.ai/", kind: "live" }],
+    tagline: "AI agents that prepare supplier payment-term negotiations, with evidence behind every brief.",
+    summary:
+      "A procurement negotiation platform that combines supplier data, payment-term intelligence and company policy. AI agents find negotiation opportunities and write evidence-backed briefs, using RAG over contracts, policies and negotiation history.",
+    overview:
+      "Calculum helps procurement and finance teams negotiate better payment terms with suppliers. I was a senior software engineer on the team that built it. The platform covers the full path: ingesting supplier records and contracts, assembling context for an agent, generating a brief, modelling the financial scenarios, and tracking what was actually agreed.",
+    stack: [
+      "AI Agents", "RAG", "LLM", "Document Ingestion", "Scenario Analysis",
+      "Approval Workflows", "NPM Package", "JWT", "Azure AD B2C",
+    ],
+    problem:
+      "The facts behind a payment-term negotiation are spread across supplier records, invoices, purchase orders, contracts and internal policy. An AI-written brief is only useful if a negotiator can see where each claim came from, and if a projected saving is never mistaken for a realized one.",
+    solution: [
+      "We built ingestion and normalization for supplier records, invoices, purchase orders and contract payment terms.",
+      "We built AI agents that assemble supplier context, identify negotiation opportunities and generate evidence-backed briefs.",
+      "We implemented RAG over contracts, policies and negotiation history, so briefs draw on the company's own documents.",
+      "We added approval workflows between an AI-generated opportunity and an agreed term.",
+    ],
+    keyFeatures: [
+      "Auditable scenario analysis for payment terms, early-payment discounts and working-capital impact.",
+      "Tracking that keeps projected opportunities, agreed terms and realized outcomes separate.",
+      "A chatbot packaged as an NPM module and embedded in a client's own platform.",
+    ],
+    technicalDetails: [
+      "The embedded chatbot bridges cookie-based authentication and JWT / Azure AD B2C authentication across domains.",
+      "Supplier, invoice, purchase-order and contract data is normalized before it reaches the agents.",
+    ],
+  },
+  {
+    slug: "powerray",
+    name: "PowerRay",
+    industry: "Solar Construction · Enterprise AI",
+    industryId: "construction",
+    role: "Senior Software Engineer",
+    period: "2025 — 2026",
+    status: "Shipped",
+    accent: "gold",
+    featured: true,
+    client: "PowerRay",
+    links: [{ label: "Website", url: "https://www.powerray.com/", kind: "live" }],
+    tagline: "Enterprise AI knowledge platform with source-backed answers and agents that act only on approval.",
+    summary:
+      "An AI knowledge and operations platform for a solar construction company. Staff get source-backed answers from internal documents, and AI agents retrieve business data, prepare reports and carry out approved tasks.",
+    overview:
+      "PowerRay's platform gives operations, safety, finance and HR one place to ask questions of the company's own documents and data. I was a senior software engineer on the team that built it, from document ingestion through to the deployed UI. Access control, approvals and evaluation were part of the system alongside the retrieval and agent work.",
+    stack: [
+      "RAG", "AI Agents", "Vector Search", "LLM Evaluation", "Document Ingestion",
+      "Summarization", "Google SSO", "RBAC", "Approval Workflows",
+    ],
+    problem:
+      "Company knowledge sat in internal documents used by several departments. An assistant over that material has to show its sources, respect who is allowed to see what, and never take an action nobody signed off on.",
+    solution: [
+      "We built vector-search and RAG pipelines that return source-backed answers from internal documents.",
+      "We built AI agents that retrieve business data, prepare reports and execute approved tasks.",
+      "We put approval workflows in front of agent actions, so a person stays in control.",
+      "We set up evaluation workflows to track quality instead of judging answers by feel.",
+    ],
+    keyFeatures: [
+      "Answers that point back to the internal documents they came from.",
+      "Summarization and reporting for operations, safety, finance and HR.",
+      "Google SSO with department-level access control.",
+    ],
+    technicalDetails: [
+      "Evaluation tracks response quality, retrieval accuracy, failures and model usage.",
+      "The architecture covers the whole path, from ingestion and vector search to agents and the deployed UI.",
+    ],
+  },
+  {
+    slug: "inspec-pro",
+    name: "inspec.pro",
+    industry: "Aerospace & Defense · AI Documentation",
+    industryId: "aerospace",
+    role: "Full-Stack Engineer",
+    period: "2025", // CONFIRM — period not stated on the Toptal resume
+    status: "Shipped", // CONFIRM — set to "Live in production" if it is publicly live
+    accent: "amethyst",
+    featured: false,
+    links: [{ label: "Live site", url: "https://inspec.pro/", kind: "live" }],
+    tagline: "RAG chatbot over aerospace and military manuals, inside a multi-tab PDF reader.",
+    summary:
+      "An AI-enabled documentation platform for aerospace and military technical manuals: a multi-tab PDF viewer paired with a RAG chatbot that answers questions against the documents, backed by OpenAI embeddings in a Pinecone vector index.",
+    overview:
+      "Technical manuals in this domain are long, dense and the thing an engineer needs is three paragraphs deep in one of a dozen open documents. inspec.pro puts a RAG chatbot next to a multi-tab PDF reader so the answer and its source sit on the same screen. I built the Next.js front end and the retrieval layer — semantic search over embedded document chunks, with the viewer and the chat sharing one document context.",
+    stack: [
+      "Next.js 14", "TypeScript", "React", "Zustand", "Radix UI", "Supabase",
+      "PostgreSQL", "Row-Level Security", "OpenAI Embeddings", "Pinecone", "RAG",
+      "Google Tag Manager", "Vercel",
+    ],
+    keyFeatures: [
+      "Multi-tab PDF viewer with drag-and-drop tab reordering, so several manuals stay open side by side.",
+      "RAG chatbot answering against the loaded documents via semantic search over OpenAI embeddings in Pinecone.",
+      "Supabase Postgres with row-level security governing document access.",
+      "A CORS-safe PDF proxy so externally hosted documents render in-app without browser blocks.",
+      "SEO shipped properly: sitemaps, structured data and GTM analytics.",
+    ],
+    technicalDetails: [
+      "Document chunks are embedded with OpenAI and indexed in Pinecone, so retrieval is semantic rather than keyword — the usual failure mode for manuals full of part numbers and near-identical headings.",
+      "Webpack bundle splitting keeps the PDF rendering path from blocking first load of the chat surface.",
+      "Zustand holds viewer and tab state so the chat and the reader share one document context without prop-drilling through the viewer tree.",
+    ],
+  },
+  {
     slug: "relay-automotive",
     name: "Relay Automotive",
     industry: "Automotive · Dealer SaaS",
     industryId: "automotive",
-    role: "Principal Software Engineer",
+    role: "Senior Software Engineer",
     period: "2024 — Present",
     status: "Live in production",
     accent: "diamond",
@@ -27,7 +315,7 @@ export const projects: Project[] = [
     summary:
       "A multi-tenant platform pairing Dealership Production Management (DPM) with StaffMaster scheduling — live at US dealerships including Don McGill Toyota, Cardenas Enterprises and Sewell Mercedes-Benz.",
     overview:
-      "Relay is the system a dealership's floor actually runs on. As the technical lead — now Principal Engineer on the project — I own the backend architecture, lead a team of 4, and build both the React/Vite web client and the Expo mobile app against a shared API contract. The product spans two surfaces — DPM for F&I deal flow and production reporting, and StaffMaster for employee scheduling — unified under one multi-tenant SaaS that plugs directly into each dealer's existing DMS. Every dealership is a tenant with its own data, roles and DMS provider, all served from one codebase.",
+      "Relay is the system a dealership's floor actually runs on. As the technical lead on the project, I own the backend architecture, lead a team of 4, and build both the React/Vite web client and the Expo mobile app against a shared API contract. The product spans two surfaces — DPM for F&I deal flow and production reporting, and StaffMaster for employee scheduling — unified under one multi-tenant SaaS that plugs directly into each dealer's existing DMS. Every dealership is a tenant with its own data, roles and DMS provider, all served from one codebase.",
     stack: [
       "TypeScript", "NestJS 11", "Prisma ORM", "PostgreSQL", "Redis (ElastiCache)", "BullMQ",
       "Pusher (real-time)", "Reynolds DMS", "Fortellis", "CDK Global", "RouteOne", "Stripe",
@@ -224,7 +512,7 @@ export const projects: Project[] = [
     name: "Custom Eagle Boxes",
     industry: "E-commerce · Custom Packaging",
     industryId: "ecommerce",
-    role: "Principal Software Engineer",
+    role: "Senior Software Engineer",
     period: "2026",
     status: "Live in production",
     accent: "emerald",
@@ -344,128 +632,6 @@ export const projects: Project[] = [
     ],
   },
   {
-    slug: "fittish",
-    name: "Fittish",
-    industry: "Health & Fitness",
-    industryId: "fitness",
-    role: "Full-Stack & Mobile Engineer",
-    period: "2024 — 2025",
-    status: "Active development",
-    accent: "grass",
-    featured: true,
-    client: "Fittish",
-    links: [
-      { label: "App Store", url: "https://apps.apple.com/pk/app/fittish-ai/id6745184307", kind: "appstore" },
-    ],
-    tagline: "AI-driven fitness & nutrition app with personalized plans and health-data sync.",
-    summary:
-      "A fitness SaaS pairing a clean-architecture NestJS backend with an Expo React Native app — AI generates personalized workout and meal plans, HealthKit/Health Connect sync real data, and Stripe + RevenueCat handle subscriptions.",
-    overview:
-      "Fittish is a consumer fitness product: a clean-architecture NestJS backend feeding an Expo React Native app on iOS and Android. I built across both. The hard part isn't the UI — it's generating genuinely personalized plans from a structured assessment, syncing against the user's real device health data, and monetizing reliably. The backend owns AI plan generation and the job queue; the app owns a polished, offline-tolerant experience.",
-    stack: [
-      "TypeScript", "NestJS 11", "Prisma ORM", "PostgreSQL", "Redis", "BullMQ", "OpenAI GPT-4o",
-      "LangChain", "LangGraph", "Tavily", "Apple HealthKit", "Google Health Connect", "Stripe",
-      "RevenueCat", "Edamam", "ExerciseDB", "Google & Apple Sign-In", "Mailgun", "React 19", "React Native 0.79",
-      "Expo 53", "Expo Router", "EAS", "NativeWind", "TanStack Query", "Zustand", "AWS S3",
-      "AWS ECS", "Docker", "GitHub Actions",
-    ],
-    metrics: [
-      { value: "AI", label: "plan generation" },
-      { value: "iOS + Android", label: "via Expo EAS" },
-      { value: "20+", label: "backend domain entities" },
-      { value: "177+", label: "mobile components" },
-    ],
-    problem:
-      "Generic fitness apps hand users static plans. Fittish needed to generate genuinely personalized training and nutrition from a structured assessment, sync against the user's real device health data, and monetise through subscriptions — all on iOS and Android from one codebase.",
-    solution: [
-      "Built the backend on clean architecture (core / application / infrastructure) with dedicated modules for exercise, meal, workout, assessment, recommendation engine, subscription and notifications.",
-      "Implemented AI plan generation with OpenAI and a LangChain/LangGraph agent graph for multi-step recommendations.",
-      "Developed the Expo app with file-based routing grouped by flow: assessment, plan, meal, profile, health.",
-      "Integrated Apple HealthKit and Google Health Connect for real-time health metrics.",
-    ],
-    results: [
-      "Production EAS builds with OTA updates shipping across iOS and Android.",
-      "E2E-tested backend with Dockerized multi-stage deploys.",
-    ],
-    keyFeatures: [
-      "AI workout + meal plan generation from a multi-type assessment questionnaire.",
-      "Nutrition tracking with macros, micronutrients and recipe-from-URL extraction, backed by Edamam nutrition data and ExerciseDB.",
-      "Real-time HealthKit / Health Connect sync (steps, weight, calories, heart rate).",
-      "Streaks, goal dashboards and a categorized push-notification center.",
-    ],
-    technicalDetails: [
-      "BullMQ + Redis job queue powers scheduled, retry-safe push notifications.",
-      "Subscriptions via dual Stripe + RevenueCat integration with webhook-driven lifecycle.",
-      "Plan versioning state machine (DRAFT / ACTIVE / SAVED / COMPLETED) with recurrence patterns.",
-      "Zustand for lightweight client state, TanStack Query for server-state caching, NativeWind for styling.",
-      "EAS build pipeline with development / preview / production channels and OTA updates.",
-    ],
-    lessons: [
-      "An LLM agent graph (LangGraph) produced better, more controllable multi-step plans than a single mega-prompt — each step could be validated independently.",
-      "Running notifications through a BullMQ queue with retries made delivery dependable; fire-and-forget would have dropped messages silently.",
-      "Dual Stripe + RevenueCat integration added redundancy but also complexity — reconciling subscription state across both via webhooks was where most edge cases lived.",
-    ],
-  },
-  {
-    slug: "crossroads",
-    name: "Crossroads",
-    industry: "PropTech · Real Estate",
-    industryId: "proptech",
-    role: "AI Engineer",
-    period: "2025",
-    status: "Active development",
-    accent: "amethyst",
-    featured: true,
-    links: [
-      { label: "Live site", url: "https://crossroadai.io/", kind: "live" },
-      { label: "Demo", url: "https://crossroad-taupe.vercel.app/", kind: "live" },
-    ],
-    tagline: "AI property-appraisal assistant — RAG + vision producing compliant valuation narratives.",
-    summary:
-      "An AI assistant that reads property PDFs, extracts facts via vision, and assesses UAD quality and condition to produce USPAP-compliant narrative reports — pairing a RAG pipeline with deterministic business-rule guardrails.",
-    overview:
-      "Crossroads is an AI assistant for property appraisal. It ingests property PDFs, extracts facts with vision, and produces USPAP-compliant valuation narratives. I built the reasoning pipeline. The core challenge is correctness: appraisal has hard rules, and a fluent-but-wrong rating is worse than no answer — so the system layers deterministic guardrails on top of probabilistic LLM output rather than trusting the model to follow the rules on its own.",
-    stack: [
-      "Next.js 14", "TypeScript", "React 18", "OpenAI GPT-4o", "text-embedding-3-large",
-      "Google Gemini (vision)", "RAG", "Supabase", "PostgreSQL", "pgvector", "Zod",
-      "Tailwind CSS", "react-markdown", "Playwright", "Vitest", "Vercel",
-    ],
-    metrics: [
-      { value: "2-pass", label: "reasoning pipeline" },
-      { value: "12", label: "priority-ranked knowledge docs" },
-      { value: "Q/C", label: "guardrail engine" },
-    ],
-    problem:
-      "Appraisal narratives must follow strict UAD/USPAP rules. A raw LLM will happily rate a production-builder home Q1 or call a 20-year-old property C1 — both wrong. The system needed correctness guarantees, not just fluent prose.",
-    solution: [
-      "Built a two-pass pipeline: Pass A extracts facts, Pass B reasons and validates against a ranked knowledge base.",
-      "Used Gemini vision to extract structured JSON from PDFs and cross-validate gross living area against MLS text.",
-      "Implemented a guardrail layer that overrides the model post-generation when business rules are violated.",
-      "Added a correction feedback loop so user fixes feed future runs.",
-    ],
-    results: [
-      "A reasoning pipeline that produces compliant narratives while refusing to violate UAD/USPAP rules.",
-      "A regression suite that locks in correct behaviour on known edge cases as prompts evolve.",
-    ],
-    keyFeatures: [
-      "Vision-driven PDF fact extraction with metadata pinned to embedding chunks.",
-      "Deterministic guardrails layered on probabilistic LLM output.",
-      "Banned-word normalization for USPAP compliance (e.g. 'master bedroom' → 'primary bedroom').",
-      "Playwright E2E + Vitest unit coverage of the reasoning pipeline.",
-    ],
-    technicalDetails: [
-      "RAG retrieval over Supabase pgvector with priority tiers (ExtractedFacts > User Text > KB Rules > Model Prior).",
-      "Guardrails block Q1 for production builders without luxury signals, force C1/C2 for new construction, and downgrade C1 when effective age or property age contradicts it.",
-      "Versioned output contracts validated with Zod; a regression test suite scripts edge cases.",
-      "OpenAI text-embedding-3-large (3072-dim) with retry logic for quota/transient errors.",
-    ],
-    lessons: [
-      "LLMs are great at drafting and terrible at rules — wrapping generation in a deterministic guardrail layer was what made the output trustworthy.",
-      "A fixed conflict-priority order (ExtractedFacts > User Text > KB Rules > Model Prior) resolved contradictions predictably instead of letting the model 'decide'.",
-      "Cross-validating vision-extracted numbers against the source text caught hallucinated figures before they ever reached a report.",
-    ],
-  },
-  {
     slug: "polar-adventure",
     name: "Polar Adventure",
     industry: "Travel & Hospitality",
@@ -576,40 +742,6 @@ export const projects: Project[] = [
     ],
   },
   {
-    slug: "inspec-pro",
-    name: "inspec.pro",
-    industry: "Aerospace & Defense · AI Documentation",
-    industryId: "aerospace",
-    role: "Full-Stack Engineer",
-    period: "2025", // CONFIRM — period not stated on the Toptal resume
-    status: "Shipped", // CONFIRM — set to "Live in production" if it is publicly live
-    accent: "amethyst",
-    featured: false,
-    links: [{ label: "Live site", url: "https://inspec.pro/", kind: "live" }],
-    tagline: "RAG chatbot over aerospace and military manuals, inside a multi-tab PDF reader.",
-    summary:
-      "An AI-enabled documentation platform for aerospace and military technical manuals: a multi-tab PDF viewer paired with a RAG chatbot that answers questions against the documents, backed by OpenAI embeddings in a Pinecone vector index.",
-    overview:
-      "Technical manuals in this domain are long, dense and the thing an engineer needs is three paragraphs deep in one of a dozen open documents. inspec.pro puts a RAG chatbot next to a multi-tab PDF reader so the answer and its source sit on the same screen. I built the Next.js front end and the retrieval layer — semantic search over embedded document chunks, with the viewer and the chat sharing one document context.",
-    stack: [
-      "Next.js 14", "TypeScript", "React", "Zustand", "Radix UI", "Supabase",
-      "PostgreSQL", "Row-Level Security", "OpenAI Embeddings", "Pinecone", "RAG",
-      "Google Tag Manager", "Vercel",
-    ],
-    keyFeatures: [
-      "Multi-tab PDF viewer with drag-and-drop tab reordering, so several manuals stay open side by side.",
-      "RAG chatbot answering against the loaded documents via semantic search over OpenAI embeddings in Pinecone.",
-      "Supabase Postgres with row-level security governing document access.",
-      "A CORS-safe PDF proxy so externally hosted documents render in-app without browser blocks.",
-      "SEO shipped properly: sitemaps, structured data and GTM analytics.",
-    ],
-    technicalDetails: [
-      "Document chunks are embedded with OpenAI and indexed in Pinecone, so retrieval is semantic rather than keyword — the usual failure mode for manuals full of part numbers and near-identical headings.",
-      "Webpack bundle splitting keeps the PDF rendering path from blocking first load of the chat surface.",
-      "Zustand holds viewer and tab state so the chat and the reader share one document context without prop-drilling through the viewer tree.",
-    ],
-  },
-  {
     slug: "git-ai-commit",
     name: "git-ai-commit",
     industry: "Developer Tools · Open Source",
@@ -661,6 +793,56 @@ export const projects: Project[] = [
       "Shipping and maintaining a published package — semver, changelogs, CI release — is a different discipline from writing app code, and a valuable one.",
       "A tight, single-purpose CLI with good defaults beats a configurable one nobody learns; cosmiconfig made config optional, not mandatory.",
       "Keeping the human in the loop — suggest, don't auto-commit by default — made people actually trust and adopt it.",
+    ],
+  },
+  {
+    slug: "paws-for-all",
+    name: "Paws For All",
+    industry: "Social · Dog-Walking Community",
+    industryId: "social",
+    role: "Senior Software Engineer",
+    period: "2024",
+    status: "Prototype", // UI-only build: mock data, no backend
+    accent: "gold",
+    featured: false,
+    client: "via The Hexaa",
+    tagline: "Social discovery app prototype that gets dog owners walking together.",
+    summary:
+      "A React Native (Expo) front-end prototype for a dog-walking community: create a profile for yourself and your dog, find walks nearby, join or invite friends, and chat. It is a UI build running on mock data, with no backend behind it.",
+    overview:
+      "Paws For All is a social discovery app built around a wellbeing idea: getting people outside and walking their dogs together reduces loneliness. I built most of the app while at The Hexaa. The prototype covers the whole journey across 28 screens — onboarding, dog profiles, discovery filters, walk planning, requests, messaging and post-walk feedback — so the product could be clicked through on a device before any backend was built.",
+    stack: [
+      "TypeScript", "React Native 0.74", "Expo 51", "Expo Router", "NativeWind", "React Native Maps",
+      "React Native Calendars", "AsyncStorage", "EAS",
+    ],
+    metrics: [
+      { value: "28", label: "app screens" },
+      { value: "5", label: "main tabs" },
+      { value: "iOS + Android", label: "one Expo codebase" },
+    ],
+    problem:
+      "Meeting strangers through an app raises questions of trust and relevance: who is this person, are they nearby, and do we have anything in common? The flow had to answer those before asking anyone to turn up for a walk.",
+    solution: [
+      "A multi-step sign-up covering personal details, dog profile, and photo-ID and OTP verification screens.",
+      "A discovery filter drawer for distance, age group, shared interests and a women-only option.",
+      "A request-and-invite flow, so walks can be open to a group or limited to friends.",
+      "A start, walk, end and feedback flow that closes with how the person feels after the walk.",
+    ],
+    results: [
+      "A click-through prototype covering the end-to-end journey, with an Android build produced from it.",
+    ],
+    keyFeatures: [
+      "Human and dog profiles, with breed, age and temperament.",
+      "Walk planning with a map, reminders, and group and same-sex walk options.",
+      "Week and month schedule views.",
+      "Chat screens with quick-reply suggestions, group lists and a call screen.",
+      "Requests, notifications and referral-code screens.",
+    ],
+    technicalDetails: [
+      "File-based routing with Expo Router, using route groups to separate auth, tabs, messaging and feedback.",
+      "NativeWind utility classes over a custom colour and type theme.",
+      "Google Maps through react-native-maps in a reusable map component.",
+      "Screens render from local mock data; matching, messaging and verification are interface only.",
     ],
   },
 ];
